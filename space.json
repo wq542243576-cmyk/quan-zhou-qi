@@ -1,0 +1,8 @@
+{
+  "description": "一个按每日、每周、每月切换的个人仪表盘，汇总账单日程、免费福利与好价、热点、GitHub 热门项目、AI 动态和产品灵感。",
+  "entry": "client/dist/index.html",
+  "name": "全周期掌控台",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "quan-zhou-qi-zhang-kong-tai"
+}
