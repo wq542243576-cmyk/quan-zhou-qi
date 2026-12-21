@@ -14,5 +14,6 @@ COPY --from=builder /app/pnpm-lock.yaml ./
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/server ./server
 COPY --from=builder /app/client/dist ./client/dist
+COPY --from=builder /app/drizzle ./drizzle
 EXPOSE 3080
 CMD ["node", "server/dist/index.js"]
