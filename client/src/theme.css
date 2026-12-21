@@ -1,18 +1,27 @@
 @import "tailwindcss";
-@import "tailwindcss-safe-area";
 
 @theme {
-  --text-xs: 12px; --text-xs--line-height: 16px;
-  --text-sm: 14px; --text-sm--line-height: 20px;
-  --text-base: 16px; --text-base--line-height: 24px;
-  --text-lg: 18px; --text-lg--line-height: 28px;
-  --text-xl: 20px; --text-xl--line-height: 28px;
-  --text-2xl: 24px; --text-2xl--line-height: 32px;
-  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+  --surface-hover: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  --shadow-sm: 0 2px 5px #121d1910;
+  --shadow-md: 0 8px 28px #121d191c;
   --bg: #f6f5f1;
   --surface: #ffffff;
   --surface-alt: #efeee8;
@@ -32,7 +41,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #161a19;
     --surface: #1f2422;
     --surface-alt: #272d2a;
@@ -46,11 +56,395 @@
   }
 }
 
-body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
-.font-serif-cn { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+body {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.font-serif-cn {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
 
 @layer base {
-  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+  button,
+  [role="button"],
+  select,
+  summary,
+  input:not([type="checkbox"], [type="radio"]) {
     min-height: 2.25rem;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161a19;
+  --surface: #1f2422;
+  --surface-alt: #272d2a;
+  --text: #e8eae6;
+  --dim: #9aa39d;
+  --border: #333a36;
+  --accent: #7fc4a8;
+  --on-accent: #0e241c;
+  --amber: #d9a441;
+  --red: #e07a63;
+}
+
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button,
+article,
+input,
+textarea,
+select {
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button:enabled:hover,
+article:hover {
+  box-shadow: var(--shadow-sm);
+}
+button:enabled:hover {
+  filter: brightness(0.93);
+}
+input:enabled:hover,
+textarea:hover,
+select:hover,
+article:hover {
+  border-color: var(--accent);
+}
+article,
+main {
+  overflow-wrap: anywhere;
+}
+.ai-plan-scroll {
+  --thumb: color-mix(in srgb, var(--dim) 35%, transparent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--thumb) transparent;
+}
+.ai-plan-scroll:is(:hover, :focus-within) {
+  --thumb: color-mix(in srgb, var(--dim) 65%, transparent);
+}
+.ai-plan-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.ai-plan-scroll::-webkit-scrollbar-thumb {
+  background: var(--thumb);
+  border-radius: 999px;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.toolbar > div,
+.layout {
+  max-width: 1280px;
+  margin: auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.toolbar h1 {
+  color: var(--accent);
+  border-left: 4px solid var(--amber);
+  padding-left: 10px;
+}
+.toolbar select {
+  font-size: 14px;
+  background: var(--surface);
+}
+.periods {
+  display: flex;
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: 3px;
+}
+.periods button {
+  flex: 1;
+  padding: 0 21px;
+  white-space: nowrap;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.primary,
+button[aria-pressed="true"]:is(nav *, .periods *) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.primary {
+  padding: 8px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.layout {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 224px minmax(0, 1fr);
+  padding-block: 24px 72px;
+  gap: 28px;
+}
+.layout nav {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.layout nav button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  gap: 10px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 12px;
+}
+.layout nav small {
+  font-weight: 400;
+  opacity: 0.72;
+  font-size: 12px;
+}
+.layout nav b {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.layout nav button[aria-pressed="false"]:hover {
+  background: var(--surface-hover);
+}
+dialog {
+  margin: auto;
+  width: min(92vw, 480px);
+  max-height: 90dvh;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+}
+dialog::backdrop {
+  background: #101c1980;
+}
+dialog input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+@media (width < 1024px) {
+  .toolbar > div {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .toolbar h1 {
+    font-size: clamp(14px, 4vw, 18px);
+    padding-left: 6px;
+  }
+  .toolbar select {
+    font-size: 12px;
+    width: 70px;
+  }
+  .toolbar .primary {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .periods {
+    order: 5;
+    width: 100%;
+  }
+  .layout {
+    display: block;
+    padding: 0 12px 48px;
+  }
+  .layout nav {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 12px 0;
+  }
+  .layout nav button {
+    font-size: 13px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+}
+
+/* ---------- Live Weather Effects ---------- */
+.weather-card {
+  isolation: isolate;
+}
+.wx-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.wx-sunny {
+  background: radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--amber) 22%, transparent) 0%, transparent 56%);
+}
+.wx-partly {
+  background: radial-gradient(circle at 84% 16%, color-mix(in srgb, var(--amber) 16%, transparent) 0%, transparent 50%);
+}
+.wx-cloudy {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--dim) 10%, transparent) 0%, transparent 65%);
+}
+.wx-fog {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dim) 14%, transparent) 0%, transparent 75%);
+}
+.wx-rain,
+.wx-storm {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 65%);
+}
+.wx-snow {
+  background: linear-gradient(160deg, color-mix(in srgb, #8ecae6 16%, transparent) 0%, transparent 65%);
+}
+.wx-sun-glow {
+  position: absolute;
+  top: -36px;
+  right: -28px;
+  width: 150px;
+  height: 150px;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--amber) 42%, transparent) 0%, transparent 70%);
+  animation: wx-pulse 5.5s ease-in-out infinite;
+}
+.wx-sun-rays {
+  position: absolute;
+  top: -64px;
+  right: -56px;
+  width: 210px;
+  height: 210px;
+  border-radius: 999px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--amber) 16%, transparent) 0deg 10deg,
+    transparent 10deg 30deg
+  );
+  mask-image: radial-gradient(circle, black 20%, transparent 70%);
+  animation: wx-spin 28s linear infinite;
+}
+.wx-cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dim) 16%, transparent);
+  filter: blur(8px);
+}
+.wx-cloud-1 {
+  top: 12%;
+  left: -15%;
+  width: 180px;
+  height: 44px;
+  animation: wx-drift 22s linear infinite;
+}
+.wx-cloud-2 {
+  top: 46%;
+  left: -25%;
+  width: 240px;
+  height: 54px;
+  opacity: 0.7;
+  animation: wx-drift 31s linear -12s infinite;
+}
+.wx-fog-band {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 36%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--dim) 20%, transparent), transparent);
+  filter: blur(12px);
+}
+.wx-fog-1 {
+  top: 16%;
+  animation: wx-fog 12s ease-in-out infinite alternate;
+}
+.wx-fog-2 {
+  bottom: 10%;
+  animation: wx-fog 16s ease-in-out -4s infinite alternate-reverse;
+}
+.wx-rain-drop {
+  position: absolute;
+  top: -20px;
+  width: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--accent) 65%, #60a5fa));
+  transform: rotate(12deg);
+  animation: wx-rain linear infinite;
+}
+.wx-snow-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #e0f2fe 80%, var(--text));
+  opacity: 0.75;
+  animation: wx-snow linear infinite;
+}
+.wx-flash {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, #fffbeb 38%, transparent);
+  opacity: 0;
+  animation: wx-lightning 6.5s infinite;
+}
+@keyframes wx-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes wx-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes wx-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 260px)); }
+}
+@keyframes wx-fog {
+  from { transform: translateX(-8%); opacity: 0.45; }
+  to { transform: translateX(8%); opacity: 0.85; }
+}
+@keyframes wx-rain {
+  0% { transform: translate3d(0, 0, 0) rotate(12deg); opacity: 0; }
+  15% { opacity: 0.8; }
+  100% { transform: translate3d(-24px, 260px, 0) rotate(12deg); opacity: 0; }
+}
+@keyframes wx-snow {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 0.85; }
+  50% { transform: translate3d(14px, 120px, 0); }
+  100% { transform: translate3d(-10px, 250px, 0); opacity: 0; }
+}
+@keyframes wx-lightning {
+  0%, 88%, 92%, 100% { opacity: 0; }
+  89% { opacity: 0.7; }
+  90.5% { opacity: 0.15; }
+  91.2% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wx-scene * {
+    animation: none !important;
   }
 }
